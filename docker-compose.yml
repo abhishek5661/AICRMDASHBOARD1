@@ -1,0 +1,33 @@
+﻿services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ttp-crm-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    networks:
+      - crm-network
+
+  frontend:
+    build:
+      context: ./frontend/AICRMDashboard
+      dockerfile: Dockerfile
+    container_name: ttp-crm-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000/api
+    depends_on:
+      - backend
+    networks:
+      - crm-network
+
+networks:
+  crm-network:
+    driver: bridge
